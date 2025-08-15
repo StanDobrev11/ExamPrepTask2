@@ -1,0 +1,10 @@
+services:
+  azure-terra:
+    image: azure-terra
+    volumes:
+      - .:/workspace
+      - "C:/Users/user/.azure:/root/.azure" # <--- Mount Azure CLI config directory
+      - /var/run/docker.sock:/var/run/docker.sock # <--- Give access to host Docker daemon
+    working_dir: /workspace
+    stdin_open: true
+    tty: true
